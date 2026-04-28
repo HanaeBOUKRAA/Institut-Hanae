@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apprendre l’arabe</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f5f7f9;
+}
+
+/* SECTION 3 CARTES */
+.section-cards {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.section-cards h2 {
+    margin-bottom: 40px;
+}
+
+.cards {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    width: 300px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 15px 0 10px;
+}
+
+.card p {
+    padding: 0 15px;
+    color: #555;
+}
+
+.card button {
+    margin: 20px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #2e8b57;
+    color: white;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #256f46;
+}
+
+/* SECTION FORMULAIRE */
+.section-form {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 60px;
+}
+
+/* gauche */
+.form-left {
+    flex: 1;
+    padding: 40px;
+    background: linear-gradient(135deg, #2e8b57, #1e5f4c);
+    color: white;
+}
+
+.form-left h2 {
+    margin-bottom: 20px;
+}
+
+.form-box {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.form-box input, .form-box select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.form-box button {
+    width: 100%;
+    padding: 12px;
+    background: #2e8b57;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+/* droite */
+.form-right {
+    flex: 1;
+    padding: 40px;
+    background: #f9f9f9;
+}
+
+.form-right img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.form-right h3 {
+    margin-top: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🔷 SECTION CARTES -->
+<section class="section-cards">
+    <h2>Ce que vous allez apprendre</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1584697964403-9c2e8a3c1dcb" alt="">
+            <h3>Alphabet & bases</h3>
+            <p>Apprenez l’alphabet arabe et les bases essentielles.</p>
+            <button>Commencer</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f" alt="">
+            <h3>Conversation</h3>
+            <p>Pratiquez des dialogues simples au quotidien.</p>
+            <button>S’entraîner</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0" alt="">
+            <h3>Grammaire</h3>
+            <p>Comprenez la structure des phrases.</p>
+            <button>Apprendre</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- 🔷 SECTION FORMULAIRE -->
+<section class="section-form">
+
+    <!-- gauche -->
+    <div class="form-left">
+        <h2>Commencez votre apprentissage</h2>
+
+        <div class="form-box">
+            <input type="text" placeholder="Nom">
+            <input type="email" placeholder="Email">
+
+            <select>
+                <option>Niveau</option>
+                <option>Débutant</option>
+                <option>Intermédiaire</option>
+                <option>Avancé</option>
+            </select>
+
+            <input type="text" placeholder="Objectif (optionnel)">
+
+            <button onclick="inscription()">Commencer maintenant</button>
+        </div>
+    </div>
+
+    <!-- droite -->
+    <div class="form-right">
+        <img src="images/WhatsApp_Image_2026-04-28_at_14.55.36-removebg-preview.png" alt="">
+        <h3>Pourquoi apprendre l’arabe ?</h3>
+        <p>L’arabe est parlé par plus de 400 millions de personnes. Apprenez une langue riche et ouvrez-vous à une nouvelle culture.</p>
+    </div>
+
+</section>
+
+<script>
+function inscription() {
+    alert("Inscription réussie !");
+}
+</script>
+
+</body>
+</html>
