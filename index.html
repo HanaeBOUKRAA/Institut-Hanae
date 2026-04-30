@@ -1,899 +1,1108 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-        <meta name="description" content="Apprenez l’arabe facilement avec des cours simples et progressifs en ligne">
+    <meta
+      name="description"
+      content="Apprenez l’arabe facilement avec des cours simples et progressifs en ligne"
+    />
 
-        <meta name="description" content="">
-        <meta name="author" content="">
+    <meta name="description" content="" />
+    <meta name="author" content="" />
 
-        <style>
-/* HERO SECTION */
-.hero {
-     min-height: 100vh;
-    position: relative;
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-}
+    <style>
+      /* HERO SECTION */
+      .hero {
+        min-height: 100vh;
+        position: relative;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+      }
 
-/* IMAGE */
-.hero img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    animation: zoom 10s ease-in-out infinite alternate;
-}
+      /* IMAGE */
+      .hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        animation: zoom 10s ease-in-out infinite alternate;
+      }
 
-/* OVERLAY (dégradé sombre) */
-.hero::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    
-}
+      /* OVERLAY (dégradé sombre) */
+      .hero::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+      }
 
-/* TEXTE */
-.hero-content {
-    position: absolute;
-    left: 10%;
-    color: white;
-    z-index: 2;
-    max-width: 500px;
+      /* TEXTE */
+      .hero-content {
+        position: absolute;
+        left: 10%;
+        color: white;
+        z-index: 2;
+        max-width: 500px;
 
-    /* animation */
-    animation: fadeUp 1s ease forwards;
-    opacity: 0;
-}
-
-/* TITRE */
-.hero-content h1 {
-    font-size: 70px;
-    font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: 20px;
-
-    /* effet ombre */
-    text-shadow: 0 5px 20px rgba(1, 77, 55, 0.5);
-}
-
-/* PARAGRAPHE */
-.hero-content p {
-    font-size: 18px;
-    margin-bottom: 20px;
-}
-
-/* LISTE */
-.features {
-    list-style: none;
-    padding: 0;
-    margin-bottom: 30px;
-}
-
-.features li {
-    margin-bottom: 10px;
-    font-size: 16px;
-}
-
-/* BOUTON */
-.btn {
-    padding: 15px 35px;
-    background: linear-gradient(135deg, #2e7d5b, #1b5e3c);
-    border: none;
-    color: white;
-    border-radius: 30px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-}
-
-/* ANIMATION TEXTE */
-@keyframes fadeUp {
-    from {
+        /* animation */
+        animation: fadeUp 1s ease forwards;
         opacity: 0;
-        transform: translateY(40px);
+      }
+
+      /* TITRE */
+      .hero-content h1 {
+        font-size: 70px;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 20px;
+
+        /* effet ombre */
+        text-shadow: 0 5px 20px rgba(1, 77, 55, 0.5);
+      }
+
+      /* PARAGRAPHE */
+      .hero-content p {
+        font-size: 18px;
+        margin-bottom: 20px;
+      }
+
+      /* LISTE */
+      .features {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 30px;
+      }
+
+      .features li {
+        margin-bottom: 10px;
+        font-size: 16px;
+      }
+
+      /* BOUTON */
+      .btn {
+        padding: 15px 35px;
+        background: linear-gradient(135deg, #2e7d5b, #1b5e3c);
+        border: none;
+        color: white;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      /* ANIMATION TEXTE */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ANIMATION IMAGE */
+      @keyframes zoom {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.05);
+        }
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        .hero-content h1 {
+          font-size: 40px;
+        }
+
+        .hero-content {
+          left: 5%;
+          max-width: 90%;
+        }
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+
+    <title>Institut Hanae</title>
+
+    <!-- CSS FILES -->
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+
+    <link href="css/bootstrap-icons.css" rel="stylesheet" />
+
+    <link href="css/templatemo-kind-heart-charity.css" rel="stylesheet" />
+  </head>
+  <iframe name="hidden_iframe" style="display: none"></iframe>
+
+  <script>
+    function showSuccessMessage() {
+      alert("✅ Message envoyé avec succès !");
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+  </script>
+  <body id="section_1">
+    <nav class="navbar navbar-expand-lg bg-light shadow-lg">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img
+            src="images/logo.png"
+            class="logo img-fluid"
+            alt="Kind Heart Charity"
+          />
+          <span>
+            Institut Hanae
+            <small>Paris</small>
+          </span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link click-scroll" href="#top">Accueil</a>
+            </li>
 
-/* ANIMATION IMAGE */
-@keyframes zoom {
-    from {
-        transform: scale(1);
-    }
-    to {
-        transform: scale(1.05);
-    }
-}
+            <li class="nav-item">
+              <a class="nav-link click-scroll" href="#section_2">À propos</a>
+            </li>
 
-/* RESPONSIVE */
-@media(max-width: 768px){
-    .hero-content h1 {
-        font-size: 40px;
-    }
+            <li class="nav-item">
+              <a class="nav-link click-scroll" href="#section_3">Formation</a>
+            </li>
 
-    .hero-content {
-        left: 5%;
-        max-width: 90%;
-    }
-}
-</style>
+            <li class="nav-item">
+              <a class="nav-link click-scroll" href="#contact"
+                >Inscrivez-vous</a
+              >
+            </li>
+            <li class="nav-item ms-3">
+              <a
+                class="nav-link custom-btn custom-border-btn btn"
+                href="#contact"
+                >contact</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <section class="hero">
+        <!-- IMAGE -->
+        <img src="images/hero1.jpeg" alt="apprendre arabe" />
 
-        <title>Institut Hanae</title>
+        <!-- TEXTE SUR IMAGE -->
+        <div class="hero-content">
+          <h1>Apprenez<br />l’arabe</h1>
 
-        <!-- CSS FILES -->        
-        <link href="css/bootstrap.min.css" rel="stylesheet">
+          <p>Une langue, une culture, un monde</p>
 
-        <link href="css/bootstrap-icons.css" rel="stylesheet">
-
-        <link href="css/templatemo-kind-heart-charity.css" rel="stylesheet">
-    </head>
-    
-    <body id="section_1">
-        <nav class="navbar navbar-expand-lg bg-light shadow-lg">
-            <div class="container">
-                <a class="navbar-brand" href="index.html">
-                    <img src="images/logo.png" class="logo img-fluid" alt="Kind Heart Charity">
-                    <span>
-                        Institut Hanae
-                        <small>Paris</small>
-                    </span>
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item">
-                            <a class="nav-link click-scroll" href="#top">Accueil</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link click-scroll" href="#section_2">À propos</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link click-scroll" href="#section_3">Formation</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link click-scroll" href="#contact">Inscrivez-vous</a>
-                        </li>
-                        <li class="nav-item ms-3">
-                            <a class="nav-link custom-btn custom-border-btn btn" href="#contact">contact</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-        <main>
-           <section class="hero">
-
-    <!-- IMAGE -->
-    <img src="images/hero1.jpeg" alt="apprendre arabe">
-
-    <!-- TEXTE SUR IMAGE -->
-    <div class="hero-content">
-        <h1>Apprenez<br>l’arabe</h1>
-
-        <p>Une langue, une culture, un monde</p>
-
-        <ul class="features">
+          <ul class="features">
             <li>📘 Cours complets</li>
             <li>🎧 Exercices</li>
             <li>⏱️ À votre rythme</li>
-        </ul>
+          </ul>
 
-        <button class="btn">Commencer maintenant</button>
-    </div>
-
-</section>
-   
-
-
-
-            <!-- <section class="section-padding">
-                <div class="container">
-                    <div class="row">
-
-                        <div class="col-lg-10 col-12 text-center mx-auto">
-                            <h2 class="mb-5">Téléchargez gratuitement ces ressources :</h2>
-                        </div>
-
-                        <div class="col-lg-3 col-md-6 col-12 mb-4 mb-lg-0">
-                            <div class="featured-block d-flex justify-content-center align-items-center">
-                                <a href="donate.html" class="d-block">
-                                    <img src="images/icons/hands.png" class="featured-block-image img-fluid" alt="">
-
-                                    <p class="featured-block-text">Apprendre à lire l'arabe</strong></p>
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-3 col-md-6 col-12 mb-4 mb-lg-0 mb-md-4">
-                            <div class="featured-block d-flex justify-content-center align-items-center">
-                                <a href="donate.html" class="d-block">
-                                    <img src="images/icons/heart.png" class="featured-block-image img-fluid" alt="">
-
-                                    <p class="featured-block-text">Comprendre l'arabe</p>
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-3 col-md-6 col-12 mb-4 mb-lg-0 mb-md-4">
-                            <div class="featured-block d-flex justify-content-center align-items-center">
-                                <a href="donate.html" class="d-block">
-                                    <img src="images/icons/receive.png" class="featured-block-image img-fluid" alt="">
-
-                                    <p class="featured-block-text">Comprendre le Coran</p>
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-3 col-md-6 col-12 mb-4 mb-lg-0">
-                            <div class="featured-block d-flex justify-content-center align-items-center">
-                                <a href="donate.html" class="d-block">
-                                    <img src="images/icons/scholarship.png" class="featured-block-image img-fluid" alt="">
-
-                                    <p class="featured-block-text">Comprendre à écrire en arabe</p>
-                                </a>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </section> -->
-
-            <section class="section-padding section-bg" id="section_2">
-                <div class="container">
-                    <div class="row">
-
-                        <div class="col-lg-6 col-12 mb-5 mb-lg-0">
-                            <img src="images/histoir.jpeg" class="custom-text-box-image img-fluid" alt="">
-                        </div>
-
-                        <div class="col-lg-6 col-12">
-                            <div class="custom-text-box">
-                                <h2 class="mb-2">Notre histoire</h2>
-
-                                <h5 class="mb-3">Plateforme d’apprentissage de l’arabe</h5>
-
-                                <p class="mb-0">Notre méthode d’apprentissage de l’arabe est conçue pour les débutants comme pour les niveaux avancés. Nous proposons des cours simples, interactifs et adaptés à votre rythme.</p>
-                            </div>
-                            
-                            <div class="row">
-                                <div class="col-lg-6 col-md-6 col-12">
-                                    <div class="custom-text-box mb-lg-0">
-                                        <h5 class="mb-3">Notre mission</h5>                 
-                                        <ul class="custom-list mt-2">
-                                            <li class="custom-list-item d-flex">
-                                                <i class="bi-check custom-text-box-icon me-2"></i>
-                                                Alphabet arabe
-                                            </li>
-
-                                            <li class="custom-list-item d-flex">
-                                                <i class="bi-check custom-text-box-icon me-2"></i>
-                                                Lecture et écriture
-                                            </li>
-                                            <li class="custom-list-item d-flex">
-                                                <i class="bi-check custom-text-box-icon me-2"></i>
-                                                Vocabulaire
-                                            </li>
-                                            <li class="custom-list-item d-flex">
-                                                <i class="bi-check custom-text-box-icon me-2"></i>
-                                                 Conversation
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </div>
-
-                                <div class="col-lg-6 col-md-6 col-12">
-                                    <div class="custom-text-box d-flex flex-wrap d-lg-block mb-lg-0">
-                                        <div class="counter-thumb"> 
-                                            <div class="d-flex">
-                                                <span class="counter-number" data-from="1" data-to="500" data-speed="1000"></span>
-                                                <span class="counter-number-text"></span>
-                                            </div>
-
-                                            <span class="counter-text">Élèves formés</span>
-                                        </div> 
-
-                                        <div class="counter-thumb mt-4"> 
-                                            <div class="d-flex">
-                                                <span class="counter-number" data-from="1" data-to="100" data-speed="1000"></span>
-                                                <span class="counter-number-text"></span>
-                                            </div>
-
-                                            <span class="counter-text">leçons disponibles</span>
-                                        </div> 
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </section>
-
-
-            <section class="about-section section-padding">
-                <div class="container">
-                    <div class="row">
-
-                        <div class="col-lg-6 col-md-5 col-12">
-                            <img src="images/WhatsApp_Image_2026-04-28_at_14.55.36-removebg-preview.png" class="about-image ms-lg-auto bg-light shadow-lg img-fluid" alt="">
-                        </div>
-
-                        <div class="col-lg-5 col-md-7 col-12">
-                            <div class="custom-text-block">
-                                <h2 class="mb-0">Hanae BOUKRAA</h2>
-
-                                <p class="text-muted mb-lg-4 mb-md-4">Professeure d’arabe</p>
-
-                                <p>Passionnée par la langue arabe et sa richesse, j’ai créé cette plateforme pour rendre son apprentissage simple, accessible et efficace pour tous.
-Que vous soyez débutant ou que vous souhaitiez améliorer votre niveau, je vous propose des cours adaptés, basés sur une méthode progressive et pratique.
-Mon objectif est de vous accompagner pas à pas afin de vous permettre de lire, écrire et parler arabe avec confiance.</p>
-
-                                    <ul class="social-icon mt-4">
-                                    <li class="social-icon-item">
-                                        <a href="#" class="social-icon-link bi-twitter"></a>
-                                    </li>
-
-                                    <li class="social-icon-item">
-                                        <a href="#" class="social-icon-link bi-facebook"></a>
-                                    </li>
-
-                                    <li class="social-icon-item">
-                                        <a href="#" class="social-icon-link bi-instagram"></a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </section>
-
-            <section class="cta-section section-padding section-bg">
-                <div class="container">
-                    <div class="row justify-content-center align-items-center">
-                        <div class="col-lg-5 col-12 ms-auto">
-                            <h2 class="mb-0">Parlez Arabe avec confiance</h2>
-                        </div>
-                        <div class="col-lg-5 col-12">
-                            <a href="#" class="me-4">Connectez-vous à une nouvelle commune</a>
-                            <a href="#section_4" class="custom-btn btn smoothscroll">Rejoindre la communauté</a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-
-            <section class="section-padding" id="section_3">
-                <div class="container">
-                    <div class="row">
-
-                        <div class="col-lg-12 col-12 text-center mb-4">
-                            <h2>Nos parcours d'apprentissage</h2>
-                        </div>
-
-                        <div class="col-lg-4 col-md-6 col-12 mb-4 mb-lg-0">
-                            <div class="custom-block-wrap">
-                                <img src="images/alphabet.jpeg" class="custom-block-image img-fluid" alt="">
-                                <div class="custom-block">
-                                    <div class="custom-block-body">
-                                        <h5 class="mb-3">Alphabet & bases</h5>
-                                        <p>Apprenez l'alphabet arabe, la prononciation et les bases essentielles pour bien commencer.</p>
-                                    </div>
-                                    <a href="donate.html" class="custom-btn btn">Commencer</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-4 col-md-6 col-12 mb-4 mb-lg-0">
-                            <div class="custom-block-wrap">
-                                <img src="images/conversastion.jpeg" class="custom-block-image img-fluid" alt="">
-                                <div class="custom-block">
-                                    <div class="custom-block-body">
-                                        <h5 class="mb-3">Conversasion</h5>
-                                        <p>Pratiquez des dialogues simples pour parler arabe dans la vie quotidienne</p>                                     
-                                    </div>
-                                    <a href="donate.html" class="custom-btn btn">s'entraîner</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-4 col-md-6 col-12">
-                            <div class="custom-block-wrap">
-                                <img src="images/Grammaire.jpeg" class="custom-block-image img-fluid" alt="">
-                                <div class="custom-block">
-                                    <div class="custom-block-body">
-                                        <h5 class="mb-3">Grammaire & phrases</h5>
-                                        <p>Comprenez la structure des phrases et améliorer votre expression </p>                                      
-                                    </div>
-                                    <a href="donate.html" class="custom-btn btn">Apprendre</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="volunteer-section section-padding" id="section_4">
-                <div class="container">
-                    <div class="row">
-
-                        <div class="col-lg-6 col-12">
-                            <h2 class="text-white mb-4">Inscription des étudiants</h2>
-                         <form action="https://formspree.io/f/xjglbkrk" method="POST" class="custom-form volunteer-form">
-
-    <h3 class="mb-4">Inscrivez-vous et commencez à apprendre l'arabe</h3>
-
-    <div class="row">
-        <div class="col-lg-6 col-12">
-            <input type="text" name="name" class="form-control" placeholder="Nom" required>
+          <a
+            href="#section_4"
+            class="mb-4"
+            style="text-decoration: none; color: inherit"
+          >
+            <button class="btn" href="section_4">Commencer maintenant</button>ƒ
+          </a>
         </div>
+      </section>
+      <section class="section-padding section-bg" id="section_2">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-6 col-12 mb-5 mb-lg-0">
+              <img
+                src="images/histoir.jpeg"
+                class="custom-text-box-image img-fluid"
+                alt=""
+              />
+            </div>
 
-        <div class="col-lg-6 col-12">
-            <input type="email" name="email" class="form-control" placeholder="Email" required>
-        </div>
-        <div class="col-lg-6 col-12 mt-3">
-    <input type="tel" name="phone" class="form-control" placeholder="Téléphone" required>
-        </div>
+            <div class="col-lg-6 col-12">
+              <div class="custom-text-box">
+                <h2 class="mb-2">Notre histoire</h2>
 
-        <div class="col-lg-12 col-12 mt-3">
-            <input type="text" name="level" class="form-control" placeholder="Niveau (Débutant, Intermédiaire...)" required>
-        </div>
-    </div>
+                <h5 class="mb-3">Plateforme d’apprentissage de l’arabe</h5>
 
-    <textarea name="message" rows="4" class="form-control mt-3" placeholder="Objectif (voyage, étude, travail...)"></textarea>
+                <p class="mb-0">
+                  Notre méthode d’apprentissage de l’arabe est conçue pour les
+                  débutants comme pour les niveaux avancés. Nous proposons des
+                  cours simples, interactifs et adaptés à votre rythme.
+                </p>
+              </div>
 
-    <!-- Anti-spam -->
-    <input type="text" name="_gotcha" style="display:none">
+              <div class="row">
+                <div class="col-lg-6 col-md-6 col-12">
+                  <div class="custom-text-box mb-lg-0">
+                    <h5 class="mb-3">Notre mission</h5>
+                    <ul class="custom-list mt-2">
+                      <li class="custom-list-item d-flex">
+                        <i class="bi-check custom-text-box-icon me-2"></i>
+                        Alphabet arabe
+                      </li>
 
-    <button type="submit" class="btn mt-3">S'inscrire</button>
-
-</form>
-<script>
-const form = document.querySelector(".volunteer-form");
-
-form.addEventListener("submit", async function(e) {
-    e.preventDefault();
-
-    const data = new FormData(form);
-
-    const response = await fetch(form.action, {
-        method: "POST",
-        body: data,
-        headers: {
-            'Accept': 'application/json'
-        }
-    });
-
-    if (response.ok) {
-        alert("✅ Inscription envoyée avec succès !");
-        form.reset();
-    } else {
-        alert("❌ Erreur lors de l'envoi. Vérifie Formspree.");
-    }
-});
-</script>
-                        </div>
-
-                        <div class="col-lg-6 col-12">
-                            <img src="images/WhatsApp_Image_2026-04-28_at_14.55.36-removebg-preview.png" class="volunteer-image img-fluid" alt="">
-
-                            <div class="custom-block-body text-center">
-                                <h4 class="text-white mt-lg-3 mb-lg-3">Pourquoi apprendre l'arabe ?</h4>
-
-                                <p class="text-white"> l'arabe est parlé par plus de 400 millions de personnes dans le monde. Apprenez une langue riche et découvrez une nouvelle culture </p>
-                            </div>
-                        </div>
-
-                    </div>
+                      <li class="custom-list-item d-flex">
+                        <i class="bi-check custom-text-box-icon me-2"></i>
+                        Lecture et écriture
+                      </li>
+                      <li class="custom-list-item d-flex">
+                        <i class="bi-check custom-text-box-icon me-2"></i>
+                        Vocabulaire
+                      </li>
+                      <li class="custom-list-item d-flex">
+                        <i class="bi-check custom-text-box-icon me-2"></i>
+                        Conversation
+                      </li>
+                    </ul>
+                  </div>
                 </div>
-            </section>
 
-            <section class="news-section section-padding" id="section_5">
-    <div class="container">
-        <div class="row">
+                <div class="col-lg-6 col-md-6 col-12">
+                  <div
+                    class="custom-text-box d-flex flex-wrap d-lg-block mb-lg-0"
+                  >
+                    <div class="counter-thumb">
+                      <div class="d-flex">
+                        <span
+                          class="counter-number"
+                          data-from="1"
+                          data-to="500"
+                          data-speed="1000"
+                        ></span>
+                        <span class="counter-number-text"></span>
+                      </div>
 
+                      <span class="counter-text">Élèves formés</span>
+                    </div>
+
+                    <div class="counter-thumb mt-4">
+                      <div class="d-flex">
+                        <span
+                          class="counter-number"
+                          data-from="1"
+                          data-to="100"
+                          data-speed="1000"
+                        ></span>
+                        <span class="counter-number-text"></span>
+                      </div>
+
+                      <span class="counter-text">leçons disponibles</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section section-padding">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-6 col-md-5 col-12">
+              <img
+                src="images/WhatsApp_Image_2026-04-28_at_14.55.36-removebg-preview.png"
+                class="about-image ms-lg-auto bg-light shadow-lg img-fluid"
+                alt=""
+              />
+            </div>
+
+            <div class="col-lg-5 col-md-7 col-12">
+              <div class="custom-text-block">
+                <h2 class="mb-0">Hanae BOUKRAA</h2>
+
+                <p class="text-muted mb-lg-4 mb-md-4">Professeure d’arabe</p>
+
+                <p>
+                  Passionnée par la langue arabe et sa richesse, j’ai créé cette
+                  plateforme pour rendre son apprentissage simple, accessible et
+                  efficace pour tous. Que vous soyez débutant ou que vous
+                  souhaitiez améliorer votre niveau, je vous propose des cours
+                  adaptés, basés sur une méthode progressive et pratique. Mon
+                  objectif est de vous accompagner pas à pas afin de vous
+                  permettre de lire, écrire et parler arabe avec confiance.
+                </p>
+
+                <ul class="social-icon mt-4">
+                  <li class="social-icon-item">
+                    <a href="#" class="social-icon-link bi-twitter"></a>
+                  </li>
+
+                  <li class="social-icon-item">
+                    <a href="#" class="social-icon-link bi-facebook"></a>
+                  </li>
+
+                  <li class="social-icon-item">
+                    <a href="#" class="social-icon-link bi-instagram"></a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section section-padding section-bg">
+        <div class="container">
+          <div class="row justify-content-center align-items-center">
+            <div class="col-lg-5 col-12 ms-auto">
+              <h2 class="mb-0">Parlez Arabe avec confiance</h2>
+            </div>
+            <div class="col-lg-5 col-12">
+              <a href="#" class="me-4">Connectez-vous à une nouvelle commune</a>
+              <a href="#section_4" class="custom-btn btn smoothscroll"
+                >Rejoindre la communauté</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-padding" id="section_3">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-12 col-12 text-center mb-4">
+              <h2>Nos parcours d'apprentissage</h2>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-12 mb-4 mb-lg-0">
+              <div class="custom-block-wrap">
+                <img
+                  src="images/alphabet.jpeg"
+                  class="custom-block-image img-fluid"
+                  alt=""
+                />
+                <div class="custom-block">
+                  <div class="custom-block-body">
+                    <h5 class="mb-3">Alphabet & bases</h5>
+                    <p>
+                      Apprenez l'alphabet arabe, la prononciation et les bases
+                      essentielles pour bien commencer.
+                    </p>
+                  </div>
+                  <a href="section_4" class="custom-btn btn">Commencer</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-12 mb-4 mb-lg-0">
+              <div class="custom-block-wrap">
+                <img
+                  src="images/conversastion.jpeg"
+                  class="custom-block-image img-fluid"
+                  alt=""
+                />
+                <div class="custom-block">
+                  <div class="custom-block-body">
+                    <h5 class="mb-3">Conversasion</h5>
+                    <p>
+                      Pratiquez des dialogues simples pour parler arabe dans la
+                      vie quotidienne
+                    </p>
+                  </div>
+                  <a href="section_4" class="custom-btn btn">s'entraîner</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-12">
+              <div class="custom-block-wrap">
+                <img
+                  src="images/Grammaire.jpeg"
+                  class="custom-block-image img-fluid"
+                  alt=""
+                />
+                <div class="custom-block">
+                  <div class="custom-block-body">
+                    <h5 class="mb-3">Grammaire & phrases</h5>
+                    <p>
+                      Comprenez la structure des phrases et améliorer votre
+                      expression
+                    </p>
+                  </div>
+                  <a href="section_4" class="custom-btn btn">Apprendre</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="volunteer-section section-padding" id="section_4">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-6 col-12">
+              <h2 class="text-white mb-4">Inscription des étudiants</h2>
+              <form
+                action="https://formspree.io/f/xjglbkrk"
+                id="contactForm"
+                method="POST"
+                class="custom-form volunteer-form"
+              >
+                <a
+                  href="#section_4"
+                  class="mb-4"
+                  style="text-decoration: none; color: inherit"
+                >
+                  <h3>Inscrivez-vous et commencez à apprendre l'arabe</h3>
+                </a>
+
+                <div class="row">
+                  <div class="col-lg-6 col-12">
+                    <input
+                      type="text"
+                      name="name"
+                      class="form-control"
+                      placeholder="Nom"
+                      required
+                    />
+                  </div>
+
+                  <div class="col-lg-6 col-12">
+                    <input
+                      type="email"
+                      name="email"
+                      class="form-control"
+                      placeholder="Email"
+                      required
+                    />
+                  </div>
+                  <div class="col-lg-6 col-12 mt-3">
+                    <input
+                      type="tel"
+                      name="phone"
+                      class="form-control"
+                      placeholder="Téléphone"
+                      required
+                    />
+                  </div>
+
+                  <div class="col-lg-12 col-12 mt-3">
+                    <input
+                      type="text"
+                      name="level"
+                      class="form-control"
+                      placeholder="Niveau (Débutant, Intermédiaire...)"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <textarea
+                  name="message"
+                  rows="4"
+                  class="form-control mt-3"
+                  placeholder="Objectif (voyage, étude, travail...)"
+                ></textarea>
+
+                <!-- Anti-spam -->
+                <input type="text" name="_gotcha" style="display: none" />
+
+                <button type="submit" class="btn mt-3">S'inscrire</button>
+              </form>
+              <script>
+                const form = document.getElementById("contactForm");
+
+                form.addEventListener("submit", async function (e) {
+                  e.preventDefault();
+
+                  const data = new FormData(form);
+
+                  const response = await fetch(form.action, {
+                    method: "POST",
+                    body: data,
+                    headers: {
+                      Accept: "application/json",
+                    },
+                  });
+
+                  if (response.ok) {
+                    alert("✅ Message envoyé vers ton Gmail !");
+                    form.reset();
+                  } else {
+                    alert("❌ Erreur d'envoi");
+                  }
+                });
+              </script>
+            </div>
+
+            <div class="col-lg-6 col-12">
+              <img
+                src="images/WhatsApp_Image_2026-04-28_at_14.55.36-removebg-preview.png"
+                class="volunteer-image img-fluid"
+                alt=""
+              />
+
+              <div class="custom-block-body text-center">
+                <h4 class="text-white mt-lg-3 mb-lg-3">
+                  Pourquoi apprendre l'arabe ?
+                </h4>
+
+                <p class="text-white">
+                  l'arabe est parlé par plus de 400 millions de personnes dans
+                  le monde. Apprenez une langue riche et découvrez une nouvelle
+                  culture
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="news-section section-padding" id="section_5">
+        <div class="container">
+          <div class="row">
             <div class="col-lg-12 col-12 mb-5 text-center">
-                <h2>Conseils & ressources pour apprendre l’arabe</h2>
-                <p>Découvrez des méthodes simples pour progresser rapidement</p>
+              <h2>Conseils & ressources pour apprendre l’arabe</h2>
+              <p>Découvrez des méthodes simples pour progresser rapidement</p>
             </div>
 
             <!-- ARTICLE 1 -->
             <div class="col-lg-7 col-12">
-                <div class="news-block">
-                    <div class="news-block-top">
-                        <img src="images/classeç.png" class="news-image img-fluid" alt="">
-                        
-                        <div class="news-category-block">
-                            <span class="category-block-link">Débutant</span>
-                        </div>
-                    </div>
+              <div class="news-block">
+                <div class="news-block-top">
+                  <img
+                    src="images/classeç.png"
+                    class="news-image img-fluid"
+                    alt=""
+                  />
 
-                    <div class="news-block-info">
-                        <div class="news-block-title mb-2">
-                            <h4>Comment apprendre l’alphabet arabe rapidement ?</h4>
-                        </div>
-
-                        <div class="news-block-body">
-                            <p>
-                                Découvrez une méthode simple et efficace pour mémoriser les lettres arabes 
-                                et commencer à lire dès les premiers jours.
-                            </p>
-                        </div>
-                    </div>
+                  <div class="news-category-block">
+                    <span class="category-block-link">Débutant</span>
+                  </div>
                 </div>
 
-                <!-- ARTICLE 2 -->
-                <div class="news-block mt-3">
-                    <div class="news-block-top">
-                        <img src="images/Capture d’écran 2026-04-28 à 15.24.55.png" class="news-image img-fluid" alt="">
-                        
-                        <div class="news-category-block">
-                            <span class="category-block-link">Conversation</span>
-                        </div>
-                    </div>
+                <div class="news-block-info">
+                  <div class="news-block-title mb-2">
+                    <h4>Comment apprendre l’alphabet arabe rapidement ?</h4>
+                  </div>
 
-                    <div class="news-block-info">
-                        <div class="news-block-title mb-2">
-                            <h4>Parler arabe au quotidien : les phrases essentielles</h4>
-                        </div>
-
-                        <div class="news-block-body">
-                            <p>
-                                Apprenez les expressions les plus utilisées pour communiquer facilement 
-                                en arabe dans la vie de tous les jours.
-                            </p>
-                        </div>
-                    </div>
+                  <div class="news-block-body">
+                    <p>
+                      Découvrez une méthode simple et efficace pour mémoriser
+                      les lettres arabes et commencer à lire dès les premiers
+                      jours.
+                    </p>
+                  </div>
                 </div>
+              </div>
+
+              <!-- ARTICLE 2 -->
+              <div class="news-block mt-3">
+                <div class="news-block-top">
+                  <img
+                    src="images/Capture d’écran 2026-04-28 à 15.24.55.png"
+                    class="news-image img-fluid"
+                    alt=""
+                  />
+
+                  <div class="news-category-block">
+                    <span class="category-block-link">Conversation</span>
+                  </div>
+                </div>
+
+                <div class="news-block-info">
+                  <div class="news-block-title mb-2">
+                    <h4>
+                      Parler arabe au quotidien : les phrases essentielles
+                    </h4>
+                  </div>
+
+                  <div class="news-block-body">
+                    <p>
+                      Apprenez les expressions les plus utilisées pour
+                      communiquer facilement en arabe dans la vie de tous les
+                      jours.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <!-- SIDEBAR -->
             <div class="col-lg-4 col-12 mx-auto">
+              <!-- RECHERCHE -->
+              <!-- <form class="custom-form search-form" action="#" method="get">
+                <input
+                  type="search"
+                  class="form-control"
+                  placeholder="Rechercher une leçon..."
+                />
+              </form> -->
 
-                <!-- RECHERCHE -->
-                <form class="custom-form search-form" action="#" method="get">
-                    <input type="search" class="form-control" placeholder="Rechercher une leçon...">
-                </form>
+              <!-- ARTICLES RÉCENTS -->
+              <h5 class="mt-5 mb-3">Leçons populaires</h5>
 
-                <!-- ARTICLES RÉCENTS -->
-                <h5 class="mt-5 mb-3">Leçons populaires</h5>
-
-                <div class="news-block news-block-two-col d-flex mt-4">
-                    <div class="news-block-two-col-image-wrap">
-                        <img src="images/Grammaire.jpeg" class="news-image img-fluid" alt="">
-                    </div>
-
-                    <div class="news-block-two-col-info">
-                        <h6>Comprendre la grammaire arabe</h6>
-                    </div>
+              <div class="news-block news-block-two-col d-flex mt-4">
+                <div class="news-block-two-col-image-wrap">
+                  <img
+                    src="images/Grammaire.jpeg"
+                    class="news-image img-fluid"
+                    alt=""
+                  />
                 </div>
 
-                <div class="news-block news-block-two-col d-flex mt-4">
-                    <div class="news-block-two-col-image-wrap">
-                        <img src="images/alphabet.jpeg" class="news-image img-fluid" alt="">
-                    </div>
+                <div class="news-block-two-col-info">
+                  <h6>Comprendre la grammaire arabe</h6>
+                </div>
+              </div>
 
-                    <div class="news-block-two-col-info">
-                        <h6>Lire et écrire en arabe بسهولة</h6>
-                    </div>
+              <div class="news-block news-block-two-col d-flex mt-4">
+                <div class="news-block-two-col-image-wrap">
+                  <img
+                    src="images/alphabet.jpeg"
+                    class="news-image img-fluid"
+                    alt=""
+                  />
                 </div>
 
-                <!-- CATÉGORIES -->
-                <div class="category-block d-flex flex-column">
-                    <h5 class="mb-3">Catégories</h5>
-
-                    <span class="category-block-link">Alphabet</span>
-                    <span class="category-block-link">Grammaire</span>
-                    <span class="category-block-link">Vocabulaire</span>
-                    <span class="category-block-link">Conversation</span>
+                <div class="news-block-two-col-info">
+                  <h6>Lire et écrire en arabe بسهولة</h6>
                 </div>
+              </div>
 
-                <!-- NEWSLETTER -->
-                <form class="custom-form subscribe-form" action="#" method="get">
-                    <h5 class="mb-4">Recevez nos leçons gratuites</h5>
+              <!-- CATÉGORIES -->
+              <div class="category-block d-flex flex-column">
+                <h5 class="mb-3">Catégories</h5>
 
-                    <input type="email" class="form-control" placeholder="Votre email" required>
+                <span class="category-block-link">Alphabet</span>
+                <span class="category-block-link">Grammaire</span>
+                <span class="category-block-link">Vocabulaire</span>
+                <span class="category-block-link">Conversation</span>
+              </div>
 
-                    <button type="submit" class="form-control">S’inscrire</button>
-                </form>
+              <!-- NEWSLETTER -->
+
+              <form
+                id="newsletterForm"
+                action="https://formspree.io/f/xjglbkrk"
+                method="POST"
+                class="custom-form subscribe-form"
+              >
+                <h5 class="mb-4">Recevez nos leçons gratuites</h5>
+
+                <input
+                  type="email"
+                  name="email"
+                  class="form-control"
+                  placeholder="Votre email"
+                  required
+                />
+
+                <button type="submit" class="form-control">S’inscrire</button>
+              </form>
+              <script>
+                const newsletterForm =
+                  document.getElementById("newsletterForm");
+
+                newsletterForm.addEventListener("submit", async function (e) {
+                  e.preventDefault();
+
+                  const data = new FormData(newsletterForm);
+
+                  const response = await fetch(newsletterForm.action, {
+                    method: "POST",
+                    body: data,
+                    headers: {
+                      Accept: "application/json",
+                    },
+                  });
+
+                  if (response.ok) {
+                    alert("✅ Inscription réussie !");
+                    newsletterForm.reset();
+                  } else {
+                    alert("❌ Erreur, veuillez réessayer.");
+                  }
+                });
+              </script>
             </div>
-
+          </div>
         </div>
-    </div>
-</section>
+      </section>
 
-            <section class="testimonial-section section-padding section-bg">
-                <div class="container">
-                    <div class="row">
+      <section class="testimonial-section section-padding section-bg">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-8 col-12 mx-auto">
+              <h2 class="mb-lg-3">Avis des étudiants</h2>
+              <p>Ils ont appris l’arabe avec nous</p>
+              <div
+                id="testimonial-carousel"
+                class="carousel carousel-fade slide"
+                data-bs-ride="carousel"
+              >
+                <div class="carousel-inner">
+                  <div class="carousel-item active">
+                    <div class="carousel-caption">
+                      <h4 class="carousel-title">
+                        Grâce à cette formation, j’ai appris à lire l’arabe en
+                        quelques semaines. Les cours sont clairs et faciles à
+                        suivre.
+                      </h4>
 
-                        <div class="col-lg-8 col-12 mx-auto">
-                            <h2 class="mb-lg-3">Avis des étudiants</h2>
-                            <p>Ils ont appris l’arabe avec nous</p>
-                                <div id="testimonial-carousel" class="carousel carousel-fade slide" data-bs-ride="carousel">
-
-                                    <div class="carousel-inner">
-                                        <div class="carousel-item active">
-                                           <div class="carousel-caption">
-                                                <h4 class="carousel-title">Grâce à cette formation, j’ai appris à lire l’arabe en quelques semaines. 
-                                    Les cours sont clairs et faciles à suivre.
-                               </h4>
-
-                                                <small class="carousel-name"><span class="carousel-name-title">Sara</span>, Débutante</small>
-                                           </div>
-                                        </div>
-
-                                        <div class="carousel-item">
-                                            <div class="carousel-caption">
-                                                <h4 class="carousel-title">  J’ai enfin réussi à comprendre les bases de la grammaire arabe. 
-                                    La méthode est simple et très efficace.</h4>
-
-                                                <small class="carousel-name"><span class="carousel-name-title">Yassine</span>, Étudiant</small>
-                                            </div>
-                                        </div>
-
-                                        <div class="carousel-item">
-                                            <div class="carousel-caption">
-                                                <h4 class="carousel-title">Les cours de conversation m’ont aidé à parler avec confiance. 
-                                    Je recommande à 100%.</h4>
-
-                                                <small class="carousel-name"><span class="carousel-name-title">Fatima</span>, niveau intermédiaire</small>
-                                            </div>
-                                        </div>
-
-                                        <div class="carousel-item">
-                                            <div class="carousel-caption">
-                                                <h4 class="carousel-title">Une excellente plateforme pour apprendre l’arabe بسهولة, 
-                                    même sans aucune base.</h4>
-
-                                                <small class="carousel-name"><span class="carousel-name-title">Ahmed</span>, Débutant</small>
-                                           </div>
-                                        </div>
-
-                                          <ol class="carousel-indicators">
-                                               <li data-bs-target="#testimonial-carousel" data-bs-slide-to="0" class="active">
-                                                    <img src="images/avatar/portrait-beautiful-young-woman-standing-grey-wall.jpg" class="img-fluid rounded-circle avatar-image" alt="avatar">
-                                               </li>
-
-                                               <li data-bs-target="#testimonial-carousel" data-bs-slide-to="1" class="">
-                                                    <img src="images/avatar/portrait-young-redhead-bearded-male.jpg" class="img-fluid rounded-circle avatar-image" alt="avatar">
-                                               </li>
-
-                                               <li data-bs-target="#testimonial-carousel" data-bs-slide-to="2" class="">
-                                                    <img src="images/avatar/pretty-blonde-woman-wearing-white-t-shirt.jpg" class="img-fluid rounded-circle avatar-image" alt="avatar">
-                                               </li>
-
-                                               <li data-bs-target="#testimonial-carousel" data-bs-slide-to="3" class="">
-                                                    <img src="images/avatar/studio-portrait-emotional-happy-funny.jpg" class="img-fluid rounded-circle avatar-image" alt="avatar">
-                                               </li>
-                                          </ol>
-
-                                 </div>
-                            </div>
-                        </div>
-
+                      <small class="carousel-name"
+                        ><span class="carousel-name-title">Sara</span>,
+                        Débutante</small
+                      >
                     </div>
+                  </div>
+
+                  <div class="carousel-item">
+                    <div class="carousel-caption">
+                      <h4 class="carousel-title">
+                        J’ai enfin réussi à comprendre les bases de la grammaire
+                        arabe. La méthode est simple et très efficace.
+                      </h4>
+
+                      <small class="carousel-name"
+                        ><span class="carousel-name-title">Yassine</span>,
+                        Étudiant</small
+                      >
+                    </div>
+                  </div>
+
+                  <div class="carousel-item">
+                    <div class="carousel-caption">
+                      <h4 class="carousel-title">
+                        Les cours de conversation m’ont aidé à parler avec
+                        confiance. Je recommande à 100%.
+                      </h4>
+
+                      <small class="carousel-name"
+                        ><span class="carousel-name-title">Fatima</span>, niveau
+                        intermédiaire</small
+                      >
+                    </div>
+                  </div>
+
+                  <div class="carousel-item">
+                    <div class="carousel-caption">
+                      <h4 class="carousel-title">
+                        Une excellente plateforme pour apprendre l’arabe بسهولة,
+                        même sans aucune base.
+                      </h4>
+
+                      <small class="carousel-name"
+                        ><span class="carousel-name-title">Ahmed</span>,
+                        Débutant</small
+                      >
+                    </div>
+                  </div>
+
+                  <ol class="carousel-indicators">
+                    <li
+                      data-bs-target="#testimonial-carousel"
+                      data-bs-slide-to="0"
+                      class="active"
+                    >
+                      <img
+                        src="images/avatar/portrait-beautiful-young-woman-standing-grey-wall.jpg"
+                        class="img-fluid rounded-circle avatar-image"
+                        alt="avatar"
+                      />
+                    </li>
+
+                    <li
+                      data-bs-target="#testimonial-carousel"
+                      data-bs-slide-to="1"
+                      class=""
+                    >
+                      <img
+                        src="images/avatar/portrait-young-redhead-bearded-male.jpg"
+                        class="img-fluid rounded-circle avatar-image"
+                        alt="avatar"
+                      />
+                    </li>
+
+                    <li
+                      data-bs-target="#testimonial-carousel"
+                      data-bs-slide-to="2"
+                      class=""
+                    >
+                      <img
+                        src="images/avatar/pretty-blonde-woman-wearing-white-t-shirt.jpg"
+                        class="img-fluid rounded-circle avatar-image"
+                        alt="avatar"
+                      />
+                    </li>
+
+                    <li
+                      data-bs-target="#testimonial-carousel"
+                      data-bs-slide-to="3"
+                      class=""
+                    >
+                      <img
+                        src="images/avatar/studio-portrait-emotional-happy-funny.jpg"
+                        class="img-fluid rounded-circle avatar-image"
+                        alt="avatar"
+                      />
+                    </li>
+                  </ol>
                 </div>
-            </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-
-
-            <section class="contact-section section-padding" id="contact">
-    <div class="container">
-        <div class="row">
-
+      <section class="contact-section section-padding" id="contact">
+        <div class="container">
+          <div class="row">
             <!-- 🔷 Partie gauche -->
             <div class="col-lg-4 col-12 ms-auto mb-5 mb-lg-0">
-                <div class="contact-info-wrap">
-                    <h2>Besoin d’aide ?</h2>
+              <div class="contact-info-wrap">
+                <h2>Besoin d’aide ?</h2>
 
-                    <div class="contact-image-wrap d-flex flex-wrap">
-                        <img src="images/logo.png" class="img-fluid avatar-image" alt="">
+                <div class="contact-image-wrap d-flex flex-wrap">
+                  <img
+                    src="images/logo.png"
+                    class="img-fluid avatar-image"
+                    alt=""
+                  />
 
-                        <div class="d-flex flex-column justify-content-center ms-3">
-                            <p class="mb-0">Support étudiant</p>
-                            <p class="mb-0"><strong>Institut Hanae</strong></p>
-                        </div>
-                    </div>
-
-                    <div class="contact-info">
-                        <h5 class="mb-3">Informations</h5>
-
-                        <p class="d-flex mb-2">
-                            <i class="bi-geo-alt me-2"></i>
-                            Paris, France
-                        </p>
-
-                        <p class="d-flex mb-2">
-                            <i class="bi-telephone me-2"></i>
-                            <a href="tel:0123456789">01 23 45 67 89</a>
-                        </p>
-
-                        <p class="d-flex">
-                            <i class="bi-envelope me-2"></i>
-                            <a href="mailto:contact@instituthanae.com">
-                                contact@instituthanae.com
-                            </a>
-                        </p>
-
-                        <a href="#" class="custom-btn btn mt-3">Nous contacter</a>
-                    </div>
+                  <div class="d-flex flex-column justify-content-center ms-3">
+                    <p class="mb-0">Support étudiant</p>
+                    <p class="mb-0"><strong>Institut Hanae</strong></p>
+                  </div>
                 </div>
+
+                <div class="contact-info">
+                  <h5 class="mb-3">Informations</h5>
+
+                  <p class="d-flex mb-2">
+                    <i class="bi-geo-alt me-2"></i>
+                    Paris, France
+                  </p>
+
+                  <p class="d-flex mb-2">
+                    <i class="bi-telephone me-2"></i>
+                    <a href="tel:0123456789">01 23 45 67 89</a>
+                  </p>
+
+                  <p class="d-flex">
+                    <i class="bi-envelope me-2"></i>
+                    <a href="mailto:contact@instituthanae.com">
+                      hanae.boukraa1@gmail.com
+                    </a>
+                  </p>
+
+                  <a href="#contact class="custom-btn btn mt-3">Nous contacter</a>
+                </div>
+              </div>
             </div>
 
             <!-- 🔷 Formulaire -->
             <div class="col-lg-5 col-12 mx-auto">
-                <form class="custom-form contact-form" id="contactForm">
-                    <h2>Contactez-nous</h2>
+              <form
+                id="contactForm" class="custom-form contact-form"
+                action="https://formspree.io/f/xjglbkrk"
+                method="POST"
+              >
+                <h2>Contactez-nous</h2>
 
-                    <p class="mb-4">
-                        Une question sur les cours d’arabe ? Écrivez-nous 👇
-                    </p>
+                <p class="mb-4">
+                  Une question sur les cours d’arabe ? Écrivez-nous 👇
+                </p>
 
-                    <div class="row">
-                        <div class="col-lg-6 col-md-6 col-12">
-                            <input type="text" name="first-name" class="form-control" placeholder="Prénom" required>
-                        </div>
+                <div class="row">
+                  <div class="col-lg-6 col-md-6 col-12">
+                    <input
+                      type="text"
+                      name="first_name"
+                      class="form-control"
+                      placeholder="Prénom"
+                      required
+                    />
+                  </div>
 
-                        <div class="col-lg-6 col-md-6 col-12">
-                            <input type="text" name="last-name" class="form-control" placeholder="Nom" required>
-                        </div>
-                    </div>
+                  <div class="col-lg-6 col-md-6 col-12">
+                    <input
+                      type="text"
+                      name="last_name"
+                      class="form-control"
+                      placeholder="Nom"
+                      required
+                    />
+                  </div>
+                </div>
 
-                    <input type="email" name="email" class="form-control" placeholder="Email" required>
+                <input
+                  type="email"
+                  name="email"
+                  class="form-control mt-2"
+                  placeholder="Email"
+                  required
+                />
 
-                    <select class="form-control mt-2" required>
-                        <option value="">Votre niveau</option>
-                        <option>Débutant</option>
-                        <option>Intermédiaire</option>
-                        <option>Avancé</option>
-                    </select>
+                <select name="level" class="form-control mt-2" required>
+                  <option value="">Votre niveau</option>
+                  <option>Débutant</option>
+                  <option>Intermédiaire</option>
+                  <option>Avancé</option>
+                </select>
 
-                    <textarea name="message" rows="5" class="form-control mt-2" placeholder="Votre message..."></textarea>
+                <textarea
+                  name="message"
+                  rows="5"
+                  class="form-control mt-2"
+                  placeholder="Votre message..."
+                  required
+                ></textarea>
 
-                    <button type="submit" class="form-control mt-3">
-                        Envoyer
-                    </button>
-                </form>
+                <input type="text" name="_gotcha" style="display: none" />
+
+                <button type="submit" class="form-control mt-3">Envoyer</button>
+              </form>
             </div>
-
+          </div>
         </div>
-    </div>
-</section>
+      </section>
+    </main>
 
-<script>
-    
-document.getElementById("contactForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-    alert("Message envoyé avec succès !");
-});
-</script>
-        </main>
-
-       <footer class="site-footer">
-    <div class="container">
+    <footer class="site-footer">
+      <div class="container">
         <div class="row">
+          <!-- 🔷 Logo -->
+          <div class="col-lg-3 col-12 mb-4">
+            <img src="images/logo.png" class="logo img-fluid" alt="" />
+            <p class="mt-3 text-white">
+              Plateforme pour apprendre l’arabe facilement et à votre rythme.
+            </p>
+          </div>
 
-            <!-- 🔷 Logo -->
-            <div class="col-lg-3 col-12 mb-4">
-                <img src="images/logo.png" class="logo img-fluid" alt="">
-                <p class="mt-3 text-white">
-                    Plateforme pour apprendre l’arabe facilement et à votre rythme.
-                </p>
-            </div>
+          <!-- 🔷 Liens -->
+          <div class="col-lg-4 col-md-6 col-12 mb-4">
+            <h5 class="site-footer-title mb-3">Navigation</h5>
 
-            <!-- 🔷 Liens -->
-            <div class="col-lg-4 col-md-6 col-12 mb-4">
-                <h5 class="site-footer-title mb-3">Navigation</h5>
+            <ul class="footer-menu">
+              <li class="footer-menu-item">
+                <a href="#" class="footer-menu-link">Accueil</a>
+              </li>
 
-                <ul class="footer-menu">
-                    <li class="footer-menu-item"><a href="#" class="footer-menu-link">Accueil</a></li>
+              <li class="footer-menu-item">
+                <a href="#" class="footer-menu-link">Cours</a>
+              </li>
 
-                    <li class="footer-menu-item"><a href="#" class="footer-menu-link">Cours</a></li>
+              <li class="footer-menu-item">
+                <a href="#" class="footer-menu-link">Leçons</a>
+              </li>
 
-                    <li class="footer-menu-item"><a href="#" class="footer-menu-link">Leçons</a></li>
+              <li class="footer-menu-item">
+                <a href="#" class="footer-menu-link">Ressources</a>
+              </li>
 
-                    <li class="footer-menu-item"><a href="#" class="footer-menu-link">Ressources</a></li>
+              <li class="footer-menu-item">
+                <a href="#" class="footer-menu-link">Contact</a>
+              </li>
+            </ul>
+          </div>
 
-                    <li class="footer-menu-item"><a href="#" class="footer-menu-link">Contact</a></li>
-                </ul>
-            </div>
+          <!-- 🔷 Contact -->
+          <div class="col-lg-4 col-md-6 col-12 mx-auto">
+            <h5 class="site-footer-title mb-3">Contact</h5>
 
-            <!-- 🔷 Contact -->
-            <div class="col-lg-4 col-md-6 col-12 mx-auto">
-                <h5 class="site-footer-title mb-3">Contact</h5>
+            <p class="text-white d-flex mb-2">
+              <i class="bi-telephone me-2"></i>
+              <a href="tel:0123456789" class="site-footer-link">
+                01 23 45 67 89
+              </a>
+            </p>
 
-                <p class="text-white d-flex mb-2">
-                    <i class="bi-telephone me-2"></i>
-                    <a href="tel:0123456789" class="site-footer-link">
-                        01 23 45 67 89
-                    </a>
-                </p>
+            <p class="text-white d-flex">
+              <i class="bi-envelope me-2"></i>
+              <a
+                href="mailto:contact@instituthanae.com"
+                class="site-footer-link"
+              >
+                contact@instituthanae.com
+              </a>
+            </p>
 
-                <p class="text-white d-flex">
-                    <i class="bi-envelope me-2"></i>
-                    <a href="mailto:contact@instituthanae.com" class="site-footer-link">
-                        contact@instituthanae.com
-                    </a>
-                </p>
+            <p class="text-white d-flex mt-3">
+              <i class="bi-geo-alt me-2"></i>
+              Paris, France
+            </p>
 
-                <p class="text-white d-flex mt-3">
-                    <i class="bi-geo-alt me-2"></i>
-                    Paris, France
-                </p>
-
-                <a href="#" class="custom-btn btn mt-3">Nous écrire</a>
-            </div>
-
+            <a href="#contact" class="custom-btn btn mt-3">Nous écrire</a>
+          </div>
         </div>
-    </div>
+      </div>
 
-    <!-- 🔷 Bas du footer -->
-    <div class="site-footer-bottom">
+      <!-- 🔷 Bas du footer -->
+      <div class="site-footer-bottom">
         <div class="container">
-            <div class="row">
-
-                <div class="col-lg-6 col-md-7 col-12">
-                    <p class="copyright-text mb-0">
-                        © 2025 Institut Hanae — Apprendre l’arabe
-                    </p>
-                </div>
-                
-                <div class="col-lg-6 col-md-5 col-12 d-flex justify-content-center align-items-center mx-auto">
-                    <ul class="social-icon">
-                        <li class="social-icon-item">
-                            <a href="#" class="social-icon-link bi-twitter"></a>
-                        </li>
-
-                        <li class="social-icon-item">
-                            <a href="#" class="social-icon-link bi-facebook"></a>
-                        </li>
-
-                        <li class="social-icon-item">
-                            <a href="#" class="social-icon-link bi-instagram"></a>
-                        </li>
-
-                        <li class="social-icon-item">
-                            <a href="#" class="social-icon-link bi-linkedin"></a>
-                        </li>
-
-                        <li class="social-icon-item">
-                            <a href="#" class="social-icon-link bi-youtube"></a>
-                        </li>
-                    </ul>
-                </div>
-                
+          <div class="row">
+            <div class="col-lg-6 col-md-7 col-12">
+              <p class="copyright-text mb-0">
+                © 2025 Institut Hanae — Apprendre l’arabe
+              </p>
             </div>
+
+            <div
+              class="col-lg-6 col-md-5 col-12 d-flex justify-content-center align-items-center mx-auto"
+            >
+              <ul class="social-icon">
+                <li class="social-icon-item">
+                  <a href="#" class="social-icon-link bi-twitter"></a>
+                </li>
+
+                <li class="social-icon-item">
+                  <a href="#" class="social-icon-link bi-facebook"></a>
+                </li>
+
+                <li class="social-icon-item">
+                  <a href="#" class="social-icon-link bi-instagram"></a>
+                </li>
+
+                <li class="social-icon-item">
+                  <a href="#" class="social-icon-link bi-linkedin"></a>
+                </li>
+
+                <li class="social-icon-item">
+                  <a href="#" class="social-icon-link bi-youtube"></a>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
-    </div>
-</footer>
+      </div>
+    </footer>
 
-        <!-- JAVASCRIPT FILES -->
-        <script src="js/jquery.min.js"></script>
-        <script src="js/bootstrap.min.js"></script>
-        <script src="js/jquery.sticky.js"></script>
-        <script src="js/click-scroll.js"></script>
-        <script src="js/counter.js"></script>
-        <script src="js/custom.js"></script>
-
-    </body>
+    <!-- JAVASCRIPT FILES -->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.sticky.js"></script>
+    <script src="js/click-scroll.js"></script>
+    <script src="js/counter.js"></script>
+    <script src="js/custom.js"></script>
+  </body>
 </html>
