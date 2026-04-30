@@ -4,12 +4,15 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
+        <meta name="description" content="Apprenez l’arabe facilement avec des cours simples et progressifs en ligne">
+
         <meta name="description" content="">
         <meta name="author" content="">
 
         <style>
 /* HERO SECTION */
 .hero {
+     min-height: 100vh;
     position: relative;
     height: 100vh;
     overflow: hidden;
@@ -156,22 +159,22 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item">
-                            <a class="nav-link click-scroll" href="#top">Acceuil</a>
+                            <a class="nav-link click-scroll" href="#top">Accueil</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link click-scroll" href="#section_2">Formation</a>
+                            <a class="nav-link click-scroll" href="#section_2">À propos</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link click-scroll" href="#section_3">Télécharger gratuitement</a>
+                            <a class="nav-link click-scroll" href="#section_3">Formation</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link click-scroll" href="#section_4">Contact</a>
+                            <a class="nav-link click-scroll" href="#contact">Inscrivez-vous</a>
                         </li>
                         <li class="nav-item ms-3">
-                            <a class="nav-link custom-btn custom-border-btn btn" href="donate.html">Inscrivez-vous</a>
+                            <a class="nav-link custom-btn custom-border-btn btn" href="#contact">contact</a>
                         </li>
                     </ul>
                 </div>
@@ -226,7 +229,7 @@
                                 <a href="donate.html" class="d-block">
                                     <img src="images/icons/heart.png" class="featured-block-image img-fluid" alt="">
 
-                                    <p class="featured-block-text">Comprebdre l'arabe</p>
+                                    <p class="featured-block-text">Comprendre l'arabe</p>
                                 </a>
                             </div>
                         </div>
@@ -292,7 +295,7 @@
                                             </li>
                                             <li class="custom-list-item d-flex">
                                                 <i class="bi-check custom-text-box-icon me-2"></i>
-                                                Conversation
+                                                 Conversation
                                             </li>
                                         </ul>
                                     </div>
@@ -302,7 +305,7 @@
                                     <div class="custom-text-box d-flex flex-wrap d-lg-block mb-lg-0">
                                         <div class="counter-thumb"> 
                                             <div class="d-flex">
-                                                <span class="counter-number" data-from="1" data-to="+500" data-speed="1000"></span>
+                                                <span class="counter-number" data-from="1" data-to="500" data-speed="1000"></span>
                                                 <span class="counter-number-text"></span>
                                             </div>
 
@@ -420,7 +423,7 @@ Mon objectif est de vous accompagner pas à pas afin de vous permettre de lire, 
                                 <div class="custom-block">
                                     <div class="custom-block-body">
                                         <h5 class="mb-3">Grammaire & phrases</h5>
-                                        <p>Comprenez la structure des phrases et améliorer votre expression                                       
+                                        <p>Comprenez la structure des phrases et améliorer votre expression </p>                                      
                                     </div>
                                     <a href="donate.html" class="custom-btn btn">Apprendre</a>
                                 </div>
@@ -436,32 +439,56 @@ Mon objectif est de vous accompagner pas à pas afin de vous permettre de lire, 
 
                         <div class="col-lg-6 col-12">
                             <h2 class="text-white mb-4">Inscription des étudiants</h2>
+                         <form action="https://formspree.io/f/xjglbkrk" method="POST" class="custom-form volunteer-form">
 
-                            <form class="custom-form volunteer-form mb-5 mb-lg-0" action="#" method="post" role="form">
-                                <h3 class="mb-4">Inscrivez-vous et commencez à apprendre l'arabe</h3>
+    <h3 class="mb-4">Inscrivez-vous et commencez à apprendre l'arabe</h3>
 
-                                <div class="row">
-                                    <div class="col-lg-6 col-12">
-                                        <input type="text" name="volunteer-name" id="volunteer-name" class="form-control" placeholder="Nom" required>
-                                    </div>
+    <div class="row">
+        <div class="col-lg-6 col-12">
+            <input type="text" name="name" class="form-control" placeholder="Nom" required>
+        </div>
 
-                                    <div class="col-lg-6 col-12">    
-                                        <input type="email" name="volunteer-email" id="volunteer-email" pattern="[^ @]*@[^ @]*" class="form-control" placeholder="Email" required>
-                                    </div>
+        <div class="col-lg-6 col-12">
+            <input type="email" name="email" class="form-control" placeholder="Email" required>
+        </div>
 
-                                    <div class="col-lg-6 col-12">
-                                        <input type="text" name="volunteer-subject" id="volunteer-subject" class="form-control" placeholder="Niveau" required>
-                                    </div>
+        <div class="col-lg-12 col-12 mt-3">
+            <input type="text" name="level" class="form-control" placeholder="Niveau (Débutant, Intermédiaire...)" required>
+        </div>
+    </div>
 
-                                    <div class="col-lg-6 col-12">
-                                        
-                                    </div>
-                                </div>
+    <textarea name="message" rows="4" class="form-control mt-3" placeholder="Objectif (voyage, étude, travail...)"></textarea>
 
-                                <textarea name="volunteer-message" rows="3" class="form-control" id="volunteer-message" placeholder="Objectif (Optional) voyage, étude religion, travail.."></textarea>
+    <!-- Anti-spam -->
+    <input type="text" name="_gotcha" style="display:none">
 
-                                <button type="submit" class="form-control">Commencer maintenant</button>
-                            </form>
+    <button type="submit" class="btn mt-3">S'inscrire</button>
+
+</form>
+<script>
+const form = document.querySelector(".volunteer-form");
+
+form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const data = new FormData(form);
+
+    const response = await fetch(form.action, {
+        method: "POST",
+        body: data,
+        headers: {
+            'Accept': 'application/json'
+        }
+    });
+
+    if (response.ok) {
+        alert("✅ Inscription envoyée avec succès !");
+        form.reset();
+    } else {
+        alert("❌ Erreur lors de l'envoi. Vérifie Formspree.");
+    }
+});
+</script>
                         </div>
 
                         <div class="col-lg-6 col-12">
@@ -751,6 +778,7 @@ Mon objectif est de vous accompagner pas à pas afin de vous permettre de lire, 
 </section>
 
 <script>
+    
 document.getElementById("contactForm").addEventListener("submit", function(e) {
     e.preventDefault();
     alert("Message envoyé avec succès !");
